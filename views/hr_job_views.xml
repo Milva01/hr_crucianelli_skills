@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_job_form" model="ir.ui.view">
+        <field name="name">hr.job.form.hr_crucianelli_skills</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_hr_job_form"/>
+        <field name="arch" type="xml">
+            <field name="department_id" position="after">
+                <field name="code"/>
+                <field name="area"/>
+            </field>
+            <!-- Sin Reclutamiento la descripción queda oculta: es parte del perfil -->
+            <page name="job_description_page" position="attributes">
+                <attribute name="invisible">0</attribute>
+                <attribute name="string">Descripción</attribute>
+            </page>
+            <page name="job_description_page" position="after">
+                <page name="job_profile" string="Perfil del puesto">
+                    <group>
+                        <field name="mission"/>
+                    </group>
+                    <group>
+                        <group name="characteristics" string="Características">
+                            <field name="dedication"/>
+                            <field name="shifts"/>
+                            <field name="travel"/>
+                            <field name="staff_in_charge"/>
+                            <field name="external_coverage"/>
+                        </group>
+                        <group name="ergonomics" string="Aspectos ergonómicos">
+                            <field name="physical_load"/>
+                            <field name="cognitive_load"/>
+                            <field name="emotional_load"/>
+                        </group>
+                    </group>
+                    <separator string="Responsabilidades"/>
+                    <field name="responsibility_ids" context="{'default_kind': 'responsibility'}">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="kind" column_invisible="1"/>
+                            <field name="name"/>
+                        </list>
+                    </field>
+                    <separator string="Tareas principales"/>
+                    <field name="task_ids" context="{'default_kind': 'task'}">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="kind" column_invisible="1"/>
+                            <field name="name"/>
+                        </list>
+                    </field>
+                    <separator string="Requisitos"/>
+                    <field name="requirement_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="category"/>
+                            <field name="requirement"/>
+                            <field name="name"/>
+                            <field name="level"/>
+                            <field name="duration" invisible="category != 'experience'"/>
+                        </list>
+                    </field>
+                    <group>
+                        <field name="other_requirements"/>
+                    </group>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <record id="hr_job_view_list" model="ir.ui.view">
+        <field name="name">hr.job.list.hr_crucianelli_skills</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr_crucianelli.hr_job_view_list"/>
+        <field name="arch" type="xml">
+            <field name="name" position="before">
+                <field name="code" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_job_filter" model="ir.ui.view">
+        <field name="name">hr.job.search.hr_crucianelli_skills</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_job_filter"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="code"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Como el puesto (hr.job_comp_rule): las líneas de un puesto del grupo las ven todas las empresas -->
+    <record id="hr_job_duty_comp_rule" model="ir.rule">
+        <field name="name">Responsabilidades y tareas del puesto: multiempresa</field>
+        <field name="model_id" ref="model_hr_job_duty"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="hr_job_requirement_comp_rule" model="ir.rule">
+        <field name="name">Requisitos del puesto: multiempresa</field>
+        <field name="model_id" ref="model_hr_job_requirement"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+</odoo>
